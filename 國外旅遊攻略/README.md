@@ -43,7 +43,7 @@ https://a0984116769-eng.github.io/repair-system/%E5%9C%8B%E5%A4%96%E6%97%85%E9%8
 
 ## 自動喚醒 Supabase
 
-Supabase 免費方案約一週沒使用就會暫停專案。儲存庫根目錄的 `.github/workflows/supabase-keepalive.yml` 每週一、週四台灣時間 09:17 自動讀一筆資料，讓專案保持活躍（只用 publishable key）。
+Supabase 免費方案約一週沒使用就會暫停專案。儲存庫根目錄的 `.github/workflows/supabase-keepalive.yml` 每 2 天（每月 1、3、5…日）台灣時間 09:17 自動讀一筆資料，讓專案保持活躍（只用 publishable key）。
 
 - 讀取失敗時該次執行會失敗，GitHub 會寄信通知；請到 Supabase 後台確認專案是否被暫停。
 - 可在 GitHub 的 Actions 頁面選「Supabase 自動喚醒」→「Run workflow」手動執行。
