@@ -33,7 +33,7 @@ var CDN_FILES = [
   "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js",
   "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css",
 ];
-var SUPABASE_HOST = "ltmuuxslnawhwzguosyi.supabase.co";
+var SUPABASE_HOST = "svuoixzdzzwvepbudaui.supabase.co";
 
 self.addEventListener("install", function (event) {
   event.waitUntil(
