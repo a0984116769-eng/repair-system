@@ -1,0 +1,398 @@
+[
+ {
+  "model": "gemini-3.5-flash-lite",
+  "web_verified": true,
+  "compiled_on": "2026-12-01",
+  "id": "6b1f3c2a-1d4e-4f6a-9b2c-3d4e5f6a7b8c",
+  "created_at": "2026-12-01T03:00:00+00:00",
+  "req_county": "花蓮縣",
+  "req_area": "太魯閣",
+  "req_days": 2,
+  "req_budget_twd": 2000,
+  "county": "花蓮縣",
+  "area": "太魯閣・花蓮市區",
+  "days": 2,
+  "season": "春秋兩季（3～5 月、9～11 月）氣候舒適；夏季午後易有雷陣雨，颱風季請留意步道封閉公告。",
+  "budget": "每人每天約新台幣 1,800～2,500 元，含住宿分攤、餐飲、當地公車或租機車。",
+  "getting_there": "從台北：搭台鐵自強號或普悠瑪到花蓮車站，約 2～2.5 小時，約 440 元。從台中、高雄：可搭高鐵到台北再轉台鐵，或搭台鐵南迴線經台東，約 5～6 小時。連假車票很搶，請提早訂票。",
+  "itinerary": [
+   {
+    "day": 1,
+    "plan": "太魯閣峽谷經典步道",
+    "route": [
+     {
+      "place": "新城車站",
+      "lat": 24.1275,
+      "lng": 121.6406,
+      "transport": ""
+     },
+     {
+      "place": "太魯閣遊客中心",
+      "lat": 24.1586,
+      "lng": 121.6214,
+      "transport": "搭台灣好行太魯閣線，約 15 分鐘，一日券約 250 元"
+     },
+     {
+      "place": "砂卡礑步道",
+      "lat": 24.1617,
+      "lng": 121.6181,
+      "transport": "步行約 15 分鐘"
+     },
+     {
+      "place": "燕子口步道",
+      "lat": 24.1732,
+      "lng": 121.5675,
+      "transport": "搭台灣好行約 20 分鐘"
+     }
+    ],
+    "eats": [
+     {
+      "kind": "餐廳",
+      "meal": "午餐",
+      "name": "範例原住民風味餐廳",
+      "cuisine": "原住民料理",
+      "signature": "竹筒飯",
+      "price": "每人約 300 元",
+      "area": "太魯閣遊客中心附近",
+      "hours": "約 11:00～19:00",
+      "intro": "測試用範例店家。"
+     },
+     {
+      "kind": "小吃",
+      "meal": "點心",
+      "name": "範例扁食店",
+      "cuisine": "小吃",
+      "signature": "扁食",
+      "price": "每碗約 80 元",
+      "area": "花蓮市區",
+      "hours": "約 08:00～21:00",
+      "intro": "測試用範例店家。"
+     }
+    ]
+   },
+   {
+    "day": 2,
+    "plan": "七星潭海岸與花蓮市區美食",
+    "route": [
+     {
+      "place": "花蓮車站",
+      "lat": 23.993,
+      "lng": 121.6011,
+      "transport": ""
+     },
+     {
+      "place": "七星潭",
+      "lat": 24.0294,
+      "lng": 121.6283,
+      "transport": "搭公車 105 路約 30 分鐘，約 30 元"
+     },
+     {
+      "place": "東大門夜市",
+      "lat": 23.9746,
+      "lng": 121.6113,
+      "transport": "搭計程車約 15 分鐘，約 250 元"
+     }
+    ],
+    "eats": [
+     {
+      "kind": "小吃",
+      "meal": "晚餐",
+      "name": "範例炸蛋蔥油餅",
+      "cuisine": "小吃",
+      "signature": "炸蛋蔥油餅",
+      "price": "每份約 50 元",
+      "area": "花蓮市區",
+      "hours": "約 13:00～19:00",
+      "intro": "測試用範例店家。"
+     }
+    ]
+   }
+  ],
+  "transport": "市區可搭公車或租機車；太魯閣建議搭台灣好行太魯閣線。山區路段請留意落石與封路公告。",
+  "lodging": "建議住花蓮車站附近或市區，交通與吃飯都方便；想看日出可住七星潭周邊。",
+  "hotels": [
+   {
+    "name": "範例青年旅館（花蓮車站店）",
+    "tier": "經濟",
+    "type": "青年旅館",
+    "area": "花蓮車站",
+    "station": "花蓮車站步行 5 分鐘",
+    "price": "床位每晚約 600 元",
+    "why": "測試用範例住宿。",
+    "highlights": [
+     "近車站"
+    ],
+    "tips": "假日加價"
+   },
+   {
+    "name": "範例海景飯店",
+    "tier": "高級",
+    "type": "飯店",
+    "area": "七星潭",
+    "station": "花蓮車站開車 15 分鐘",
+    "price": "每晚約 5,000 元起",
+    "why": "測試用範例住宿。",
+    "highlights": [
+     "海景"
+    ],
+    "tips": ""
+   }
+  ],
+  "food": [
+   "扁食",
+   "炸蛋蔥油餅",
+   "麻糬"
+  ],
+  "attractions": [
+   {
+    "name": "砂卡礑步道",
+    "name_en": "Shakadang Trail",
+    "intro": "沿著清澈溪水的平緩步道，適合親子。",
+    "hours": "全天",
+    "ticket": "免費",
+    "duration": "約 1～2 小時",
+    "tips": "請留意封閉公告"
+   },
+   {
+    "name": "燕子口",
+    "name_en": "Swallow Grotto",
+    "intro": "峽谷最窄處之一，可看到岩壁上的壺穴。",
+    "hours": "全天",
+    "ticket": "免費",
+    "duration": "約 30 分鐘",
+    "tips": "建議戴安全帽"
+   },
+   {
+    "name": "七星潭",
+    "name_en": "Qixingtan Beach",
+    "intro": "礫石海灘與太平洋美景。",
+    "hours": "全天",
+    "ticket": "免費",
+    "duration": "約 1 小時",
+    "tips": "不可下水游泳"
+   },
+   {
+    "name": "東大門夜市",
+    "name_en": "Dongdamen Night Market",
+    "intro": "花蓮最大的夜市。",
+    "hours": "約 17:00～24:00",
+    "ticket": "免費",
+    "duration": "約 1～2 小時",
+    "tips": ""
+   }
+  ],
+  "souvenirs": [
+   {
+    "kind": "糕餅點心",
+    "name": "範例麻糬",
+    "brand": "範例麻糬老店",
+    "why": "測試用範例伴手禮。",
+    "where": "範例麻糬老店（中山店）",
+    "price": "一盒約 200 元",
+    "tips": "保存期限短"
+   }
+  ],
+  "booking": "台鐵東部幹線假日車票開賣即搶光，建議開賣當天上網訂票。太魯閣部分步道需申請入園，請先查詢國家公園公告。",
+  "notes": "山區天氣多變，請帶雨具；颱風或豪雨後步道可能封閉。",
+  "sources": [
+   {
+    "title": "花蓮旅遊範例文章",
+    "url": "https://example.com/hualien"
+   },
+   {
+    "title": "交通部觀光署 台灣觀光資訊網（景點、活動）",
+    "url": "https://www.taiwan.net.tw/"
+   },
+   {
+    "title": "交通部中央氣象署（天氣、颱風、豪雨特報）",
+    "url": "https://www.cwa.gov.tw/"
+   },
+   {
+    "title": "台灣高鐵（時刻表、訂票）",
+    "url": "https://www.thsrc.com.tw/"
+   },
+   {
+    "title": "國營臺灣鐵路公司（時刻表、訂票）",
+    "url": "https://www.railway.gov.tw/"
+   }
+  ]
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "web_verified": false,
+  "compiled_on": "2026-12-01",
+  "id": "2c3d4e5f-6a7b-4c8d-9e0f-1a2b3c4d5e6f",
+  "created_at": "2026-11-28T03:00:00+00:00",
+  "req_county": "臺南市",
+  "req_area": "中西區（赤崁樓・神農街）",
+  "req_days": 1,
+  "req_budget_twd": 1000,
+  "county": "臺南市",
+  "area": "中西區",
+  "days": 1,
+  "season": "秋冬最舒適。",
+  "budget": "每人每天約 1,000 元。",
+  "getting_there": "從台北搭高鐵到台南站約 1 小時 45 分鐘，再轉台鐵沙崙線到台南車站。",
+  "itinerary": [
+   {
+    "day": 1,
+    "plan": "府城古蹟與小吃",
+    "route": [
+     {
+      "place": "台南車站",
+      "lat": 22.9971,
+      "lng": 120.2127,
+      "transport": ""
+     },
+     {
+      "place": "赤崁樓",
+      "lat": 22.9975,
+      "lng": 120.2025,
+      "transport": "步行約 15 分鐘"
+     }
+    ],
+    "eats": []
+   }
+  ],
+  "transport": "市區步行或騎 YouBike。",
+  "lodging": "住中西區最方便。",
+  "hotels": [],
+  "food": [
+   "牛肉湯"
+  ],
+  "attractions": [
+   {
+    "name": "赤崁樓",
+    "name_en": "Chihkan Tower",
+    "intro": "荷蘭時期古蹟。",
+    "hours": "08:30～21:30",
+    "ticket": "約 70 元",
+    "duration": "約 1 小時",
+    "tips": ""
+   }
+  ],
+  "souvenirs": [],
+  "booking": "假日熱門小吃要排隊。",
+  "notes": "夏天很熱，記得補充水分。",
+  "sources": [
+   {
+    "title": "交通部觀光署 台灣觀光資訊網（景點、活動）",
+    "url": "https://www.taiwan.net.tw/"
+   },
+   {
+    "title": "交通部中央氣象署（天氣、颱風、豪雨特報）",
+    "url": "https://www.cwa.gov.tw/"
+   },
+   {
+    "title": "台灣高鐵（時刻表、訂票）",
+    "url": "https://www.thsrc.com.tw/"
+   },
+   {
+    "title": "國營臺灣鐵路公司（時刻表、訂票）",
+    "url": "https://www.railway.gov.tw/"
+   }
+  ]
+ },
+ {
+  "id": "9d8c7b6a-5f4e-4d3c-8b2a-1f0e9d8c7b6a",
+  "created_at": "2026-11-20T03:00:00+00:00",
+  "req_county": "宜蘭縣",
+  "req_area": "礁溪溫泉",
+  "req_days": 1,
+  "req_budget_twd": 3500,
+  "county": "宜蘭縣",
+  "area": "礁溪",
+  "days": 1,
+  "season": "冬天泡湯最舒服。",
+  "budget": "每人每天約 3,000～4,000 元。",
+  "getting_there": "從台北搭客運經國道 5 號約 1 小時。",
+  "itinerary": [
+   {
+    "day": 1,
+    "plan": "礁溪泡湯"
+   }
+  ],
+  "transport": "礁溪市區步行即可。",
+  "lodging": "溫泉飯店集中在礁溪車站周邊。",
+  "food": [
+   "溫泉蔬菜"
+  ],
+  "attractions": [
+   "湯圍溝溫泉公園"
+  ],
+  "booking": "",
+  "notes": "",
+  "sources": [
+   {
+    "title": "交通部觀光署 台灣觀光資訊網（景點、活動）",
+    "url": "https://www.taiwan.net.tw/"
+   },
+   {
+    "title": "交通部中央氣象署（天氣、颱風、豪雨特報）",
+    "url": "https://www.cwa.gov.tw/"
+   },
+   {
+    "title": "台灣高鐵（時刻表、訂票）",
+    "url": "https://www.thsrc.com.tw/"
+   },
+   {
+    "title": "國營臺灣鐵路公司（時刻表、訂票）",
+    "url": "https://www.railway.gov.tw/"
+   }
+  ],
+  "compiled_on": "2026-11-20",
+  "model": "gemini-3.5-flash",
+  "web_verified": false
+ },
+ {
+  "id": "4a5b6c7d-8e9f-4a0b-9c1d-2e3f4a5b6c7d",
+  "created_at": "2026-11-20T03:00:00+00:00",
+  "req_county": "高雄市",
+  "req_area": "駁二・鹽埕",
+  "req_days": 1,
+  "req_budget_twd": 3500,
+  "county": "高雄市",
+  "area": "駁二・鹽埕",
+  "days": 1,
+  "season": "冬天最舒服。",
+  "budget": "每人每天約 3,000～4,000 元。",
+  "getting_there": "從台北搭高鐵到左營站約 1.5～2 小時。",
+  "itinerary": [
+   {
+    "day": 1,
+    "plan": "礁溪泡湯"
+   }
+  ],
+  "transport": "礁溪市區步行即可。",
+  "lodging": "溫泉飯店集中在礁溪車站周邊。",
+  "food": [
+   "鹽埕小吃"
+  ],
+  "attractions": [
+   "駁二藝術特區"
+  ],
+  "booking": "",
+  "notes": "",
+  "sources": [
+   {
+    "title": "交通部觀光署 台灣觀光資訊網（景點、活動）",
+    "url": "https://www.taiwan.net.tw/"
+   },
+   {
+    "title": "交通部中央氣象署（天氣、颱風、豪雨特報）",
+    "url": "https://www.cwa.gov.tw/"
+   },
+   {
+    "title": "台灣高鐵（時刻表、訂票）",
+    "url": "https://www.thsrc.com.tw/"
+   },
+   {
+    "title": "國營臺灣鐵路公司（時刻表、訂票）",
+    "url": "https://www.railway.gov.tw/"
+   }
+  ],
+  "compiled_on": "2026-11-20",
+  "model": "gemini-3.5-flash",
+  "web_verified": false
+ }
+]

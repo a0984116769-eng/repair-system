@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0f6b74">
+  <meta name="description" content="台灣那麼美，下一站由你決定。讓 AI 幫你整理台灣國內旅遊攻略、行程路線與交通。">
+  <!-- PWA：安裝到主畫面 -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="下一站・台灣">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>下一站・台灣｜台灣旅遊攻略</title>
+  <!-- 地圖（Leaflet＋OpenStreetMap），用來畫推薦行程路線圖 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H"
+        crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <!-- 背景美景照片輪播（照片來源見頁尾） -->
+    <div class="hero-slides" aria-hidden="true">
+      <img class="slide active" src="images/hero/taipei-101.jpg" alt="" fetchpriority="high" decoding="async" data-place="臺北・台北 101" data-artist="CEphoto, Uwe Aranas" data-license="CC BY-SA 3.0" data-source="https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Taipei-101-Tower-01.jpg">
+      <img class="slide" src="images/hero/taroko.jpg" alt="" loading="lazy" decoding="async" data-place="花蓮・太魯閣峽谷" data-artist="CEphoto, Uwe Aranas" data-license="CC BY-SA 3.0" data-source="https://commons.wikimedia.org/wiki/File:Taroko-Gorge_Hualien_Taiwan_Pudu-Bridge-at-Taroko-National-Park-02.jpg">
+      <img class="slide" src="images/hero/sun-moon-lake.jpg" alt="" loading="lazy" decoding="async" data-place="南投・日月潭" data-artist="CEphoto, Uwe Aranas" data-license="CC BY-SA 3.0" data-source="https://commons.wikimedia.org/wiki/File:Nantou-County_Taiwan_Sun-Moon-Lake-Ropeway-01.jpg">
+      <img class="slide" src="images/hero/kenting.jpg" alt="" loading="lazy" decoding="async" data-place="屏東・墾丁船帆石" data-artist="CEphoto, Uwe Aranas" data-license="CC BY-SA 3.0" data-source="https://commons.wikimedia.org/wiki/File:Kenting_Hengchun-Township_Taiwan_Sail-Rock-01.jpg">
+      <img class="slide" src="images/hero/anping.jpg" alt="" loading="lazy" decoding="async" data-place="臺南・安平古堡" data-artist="CEphoto, Uwe Aranas" data-license="CC BY-SA 3.0" data-source="https://commons.wikimedia.org/wiki/File:Tainan_Taiwan_Fort-Zeelandia-01.jpg">
+      <img class="slide" src="images/hero/alishan.jpg" alt="" loading="lazy" decoding="async" data-place="嘉義・阿里山森林鐵路" data-artist="CEphoto, Uwe Aranas" data-license="CC BY-SA 3.0" data-source="https://commons.wikimedia.org/wiki/File:Alishan_Taiwan_Alishan-Forest-Railway-03a.jpg">
+    </div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-top">
+        <h1><a href="#/" class="brand"><img src="icons/icon-192.png" alt="" width="44" height="44"><span>下一站<small class="brand-sub">・台灣</small></span></a></h1>
+        <div class="hero-actions">
+          <button type="button" class="get-app" id="get-app-hero"><svg class="get-app-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>下載 App</span></button>
+        </div>
+      </div>
+      <p class="slogan"><span>台灣那麼美，</span><span>下一站由你決定。</span></p>
+      <p class="tagline">告訴 AI 想去台灣哪裡，幫你排好行程、路線、美食與交通。</p>
+      <div class="hero-foot">
+        <div class="hero-dots" id="hero-dots"></div>
+        <p class="hero-credit" id="hero-credit"></p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 安裝到主畫面（Android／電腦版 Chrome、Edge 會出現按鈕；iPhone 顯示操作說明） -->
+    <div id="install-bar" class="install-bar" hidden>
+      <span id="install-text">把「下一站・台灣」安裝到主畫面，下次一點就開。</span>
+      <span class="install-actions">
+        <button id="install-btn" type="button">安裝</button>
+        <button id="install-close" type="button" class="secondary" aria-label="不要再提示">✕</button>
+      </span>
+    </div>
+    <div id="offline-message" class="message info" role="status" hidden>
+      目前離線：可以看之前開過的攻略，但無法產生攻略、留言或回報。
+    </div>
+    <div id="setup-message" class="message err" role="alert" hidden></div>
+
+    <!-- ===== 首頁：產生攻略＋攻略清單 ===== -->
+    <div id="view-list">
+      <section class="card" aria-labelledby="gen-title">
+        <h2 id="gen-title"><span class="h-icon" aria-hidden="true">🚄</span>規劃台灣小旅行</h2>
+        <form id="gen-form" novalidate>
+          <div class="row">
+            <div class="field">
+              <label for="g-country-select">縣市 <span class="req">必填</span></label>
+              <div class="input-icon select-wrap no-icon">
+                <select id="g-country-select"></select>
+              </div>
+              <div class="input-icon other-input" id="g-country-other" hidden><span aria-hidden="true">✏️</span>
+                <input id="g-country" name="county" type="text" maxlength="50" required placeholder="輸入縣市，例如：苗栗縣" aria-label="其他縣市">
+              </div>
+              <div class="quick-picks" id="country-picks" aria-label="熱門縣市"></div>
+            </div>
+            <div class="field">
+              <label for="g-city-select">地區 <span class="req">不指定會推薦 5 個地區</span></label>
+              <div class="input-icon select-wrap"><span aria-hidden="true">📍</span>
+                <select id="g-city-select"></select>
+              </div>
+              <div class="input-icon other-input" id="g-city-other" hidden><span aria-hidden="true">✏️</span>
+                <input id="g-city" name="area" type="text" maxlength="50" placeholder="輸入鄉鎮或景點，例如：大溪" aria-label="其他地區">
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="g-days">天數 <span class="req">1～14 天</span></label>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-step="-1" aria-label="天數減 1">−</button>
+                <div class="input-icon"><span aria-hidden="true">📅</span>
+                  <input id="g-days" name="days" type="number" inputmode="numeric" min="1" max="14" step="1" value="2" required>
+                </div>
+                <button type="button" class="step-btn" data-step="1" aria-label="天數加 1">＋</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="g-budget">每人每天預算 <span class="req">新台幣，不含往返交通</span></label>
+              <div class="input-icon"><span aria-hidden="true">💰</span>
+                <input id="g-budget" name="budget" type="number" inputmode="numeric" min="0" max="1000000" step="100" value="2000" required>
+              </div>
+              <div class="quick-picks budget-picks" id="budget-picks" aria-label="預算快選">
+                <button type="button" data-budget="1000">省錢 1,000</button>
+                <button type="button" data-budget="2000">一般 2,000</button>
+                <button type="button" data-budget="3500">舒適 3,500</button>
+                <button type="button" data-budget="6000">豪華 6,000</button>
+              </div>
+            </div>
+          </div>
+          <p class="hint-left">請不要在欄位中填寫個人資料。AI 會先上網搜尋再整理，約需 15～40 秒。</p>
+          <button id="gen-btn" type="submit">🔍 搜尋</button>
+          <div id="gen-message" class="message" role="status" aria-live="polite" hidden></div>
+          <div id="gen-progress" class="gen-progress" hidden>
+            <div class="gp-bar" aria-hidden="true"><span id="gp-fill"></span></div>
+            <ol id="gp-steps" class="gp-steps"></ol>
+            <p id="gp-time" class="gp-time"></p>
+          </div>
+        </form>
+      </section>
+
+      <!-- 只輸入縣市時：AI 推薦 5 個地區，挑一個再產生完整攻略 -->
+      <section id="suggest-card" class="card" aria-labelledby="suggest-title" hidden>
+        <h2 id="suggest-title"><span class="h-icon" aria-hidden="true">🧭</span><span id="suggest-heading">推薦地區</span></h2>
+        <p id="suggest-sub" class="list-hint"></p>
+        <ol id="suggest-list" class="suggest-list"></ol>
+      </section>
+
+      <section class="card" aria-labelledby="list-title">
+        <div class="list-head">
+          <h2 id="list-title"><span class="h-icon" aria-hidden="true">⭐</span>我的收藏攻略</h2>
+          <div class="list-actions">
+            <button id="share-favs" type="button" class="secondary" aria-haspopup="dialog">分享／轉移</button>
+            <button id="refresh-btn" type="button" class="secondary">重新整理</button>
+          </div>
+        </div>
+        <p class="list-hint">攻略清單只保留你收藏的攻略。在攻略頁按「☆ 收藏」，就會出現在這裡。收藏存在這台裝置；換手機時按「分享／轉移」。</p>
+        <div id="import-box" class="import-box" hidden>
+          <h3 id="import-title">要把這些攻略加入收藏嗎？</h3>
+          <ul id="import-list" class="import-list"></ul>
+          <div class="import-actions">
+            <button id="import-yes" type="button">加入收藏</button>
+            <button id="import-no" type="button" class="secondary">不用了</button>
+          </div>
+        </div>
+        <div class="filters">
+          <label class="sr-only" for="filter-text">搜尋縣市或地區</label>
+          <input id="filter-text" type="search" placeholder="🔍 搜尋縣市或地區">
+        </div>
+        <div id="list-message" class="message" role="status" aria-live="polite" hidden></div>
+        <ul id="guide-list" class="guide-list"></ul>
+      </section>
+    </div>
+
+    <!-- ===== 攻略內容 ===== -->
+    <div id="view-detail" hidden>
+      <p><a href="#/" class="back">← 回我的收藏</a></p>
+      <div id="detail-message" class="message" role="status" aria-live="polite" hidden></div>
+
+      <article id="guide" class="card" hidden>
+        <div class="guide-head">
+          <h2 id="guide-title"></h2>
+          <button id="fav-btn" type="button" class="secondary" aria-pressed="false">☆ 收藏</button>
+        </div>
+        <p id="fav-hint" class="fav-hint"></p>
+        <p id="guide-meta" class="meta"></p>
+        <p id="guide-notice" class="notice"></p>
+        <div id="guide-body"></div>
+      </article>
+
+
+      <section id="comments-card" class="card" aria-labelledby="comments-title" hidden>
+        <h2 id="comments-title"><span class="h-icon" aria-hidden="true">💬</span>留言</h2>
+        <ul id="comment-list" class="comment-list"></ul>
+        <form id="comment-form" novalidate>
+          <div class="field">
+            <label for="c-nickname">暱稱 <span class="req">可不填，請勿用真實姓名</span></label>
+            <input id="c-nickname" name="nickname" type="text" maxlength="20">
+          </div>
+          <div class="field">
+            <label for="c-body">留言內容 <span class="req">必填，最多 500 字</span></label>
+            <textarea id="c-body" name="body" rows="3" maxlength="500" required></textarea>
+          </div>
+          <button id="comment-btn" type="submit">送出留言</button>
+          <div id="comment-message" class="message" role="status" aria-live="polite" hidden></div>
+        </form>
+      </section>
+
+      <section id="report-card" class="card" aria-labelledby="report-title" hidden>
+        <h2 id="report-title"><span class="h-icon" aria-hidden="true">🚩</span>回報資訊過時或錯誤</h2>
+        <form id="report-form" novalidate>
+          <fieldset class="field">
+            <legend>問題類型</legend>
+            <div class="segmented">
+              <label><input type="radio" name="kind" value="資訊過時" checked><span>資訊過時</span></label>
+              <label><input type="radio" name="kind" value="資訊錯誤"><span>資訊錯誤</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="r-detail">說明 <span class="req">必填，最多 500 字</span></label>
+            <textarea id="r-detail" name="detail" rows="3" maxlength="500" required
+                      placeholder="例如：這家店已經搬家了"></textarea>
+          </div>
+          <button id="report-btn" type="submit" class="secondary wide">送出回報</button>
+          <div id="report-message" class="message" role="status" aria-live="polite" hidden></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <!-- 上緣的山脈波浪，與首頁上方的照片呼應 -->
+    <svg class="footer-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path class="wave-back" d="M0,70 L120,40 L240,75 L380,20 L520,65 L640,35 L780,80 L920,30 L1060,70 L1200,25 L1320,60 L1440,40 L1440,120 L0,120 Z"></path>
+      <path class="wave-front" d="M0,90 C180,60 300,110 480,85 C660,60 780,105 960,82 C1140,60 1260,100 1440,78 L1440,120 L0,120 Z"></path>
+    </svg>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="icons/icon-192.png" alt="" width="48" height="48">
+        <div>
+          <p class="footer-name">下一站・台灣</p>
+          <p class="footer-slogan">台灣那麼美，下一站由你決定。</p>
+        </div>
+      </div>
+      <button type="button" class="get-app get-app-foot" id="get-app-foot"><svg class="get-app-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>下載「下一站・台灣」App</span></button>
+      <p class="travel-tip" id="travel-tip" aria-live="polite"></p>
+      <p class="footer-note">不需要登入・收藏只存在這台裝置的瀏覽器裡</p>
+    <details class="photo-credits">
+      <summary>首頁照片來源</summary>
+      <ul>
+        <li>臺北・台北 101：<a href="https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Taipei-101-Tower-01.jpg" target="_blank" rel="noopener">CEphoto, Uwe Aranas</a>，<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.zh-hant" target="_blank" rel="noopener">CC BY-SA 3.0</a>（已裁切、縮小）</li>
+        <li>花蓮・太魯閣峽谷：<a href="https://commons.wikimedia.org/wiki/File:Taroko-Gorge_Hualien_Taiwan_Pudu-Bridge-at-Taroko-National-Park-02.jpg" target="_blank" rel="noopener">CEphoto, Uwe Aranas</a>，<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.zh-hant" target="_blank" rel="noopener">CC BY-SA 3.0</a>（已裁切、縮小）</li>
+        <li>南投・日月潭：<a href="https://commons.wikimedia.org/wiki/File:Nantou-County_Taiwan_Sun-Moon-Lake-Ropeway-01.jpg" target="_blank" rel="noopener">CEphoto, Uwe Aranas</a>，<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.zh-hant" target="_blank" rel="noopener">CC BY-SA 3.0</a>（已裁切、縮小）</li>
+        <li>屏東・墾丁船帆石：<a href="https://commons.wikimedia.org/wiki/File:Kenting_Hengchun-Township_Taiwan_Sail-Rock-01.jpg" target="_blank" rel="noopener">CEphoto, Uwe Aranas</a>，<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.zh-hant" target="_blank" rel="noopener">CC BY-SA 3.0</a>（已裁切、縮小）</li>
+        <li>臺南・安平古堡：<a href="https://commons.wikimedia.org/wiki/File:Tainan_Taiwan_Fort-Zeelandia-01.jpg" target="_blank" rel="noopener">CEphoto, Uwe Aranas</a>，<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.zh-hant" target="_blank" rel="noopener">CC BY-SA 3.0</a>（已裁切、縮小）</li>
+        <li>嘉義・阿里山森林鐵路：<a href="https://commons.wikimedia.org/wiki/File:Alishan_Taiwan_Alishan-Forest-Railway-03a.jpg" target="_blank" rel="noopener">CEphoto, Uwe Aranas</a>，<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.zh-hant" target="_blank" rel="noopener">CC BY-SA 3.0</a>（已裁切、縮小）</li>
+      </ul>
+      <p>照片來自維基共享資源，依各自授權使用。</p>
+    </details>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"
+          integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o"
+          crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"
+          crossorigin="anonymous"></script>
+  <!-- 分享／轉移收藏：QR Code 與連結 -->
+  <div id="fav-dialog" class="app-dialog" hidden>
+    <div class="app-dialog-backdrop" data-fav-close></div>
+    <div class="app-dialog-box" role="dialog" aria-modal="true" aria-labelledby="fav-dialog-title">
+      <button type="button" class="app-dialog-close" id="fav-dialog-close" data-fav-close aria-label="關閉">✕</button>
+      <h2 id="fav-dialog-title">分享或轉移收藏</h2>
+      <p class="app-dialog-sub" id="fav-dialog-sub"></p>
+      <div id="fav-share-body">
+        <ol class="fav-steps">
+          <li>用<b>新手機的相機</b>掃描下面的 QR Code，或把連結傳給自己、同行的人。</li>
+          <li>打開連結後，按「<b>加入收藏</b>」就完成了。</li>
+        </ol>
+        <div class="fav-qr" id="fav-qr" aria-label="收藏連結的 QR Code" role="img"></div>
+        <label class="sr-only" for="fav-link">收藏連結</label>
+        <input id="fav-link" type="text" readonly>
+        <div class="fav-buttons">
+          <button type="button" id="fav-copy">📋 複製連結</button>
+          <button type="button" id="fav-share" class="secondary" hidden>📤 傳送…</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 下載 App 的說明視窗（瀏覽器沒有直接安裝視窗時顯示） -->
+  <div id="app-dialog" class="app-dialog" hidden>
+    <div class="app-dialog-backdrop" data-close></div>
+    <div class="app-dialog-box" role="dialog" aria-modal="true" aria-labelledby="app-dialog-title">
+      <button type="button" class="app-dialog-close" id="app-dialog-close" data-close aria-label="關閉">✕</button>
+      <h2 id="app-dialog-title">下載「下一站・台灣」App</h2>
+      <p class="app-dialog-sub">「下一站・台灣」是網頁 App：不用到 App Store 或 Google Play，加到主畫面就能像一般 App 一樣打開，離線也能看收藏的攻略。</p>
+      <div class="app-steps" id="app-steps-ios" hidden>
+        <p class="app-steps-title">iPhone／iPad（Safari）</p>
+        <ol>
+          <li>點畫面下方的「分享」按鈕（方框加向上箭頭）。</li>
+          <li>往下滑，選「加入主畫面」。</li>
+          <li>按右上角的「新增」，主畫面就會出現「下一站・台灣」。</li>
+        </ol>
+      </div>
+      <div class="app-steps" id="app-steps-android" hidden>
+        <p class="app-steps-title">Android（Chrome）</p>
+        <ol>
+          <li>點右上角的「⋮」選單。</li>
+          <li>選「安裝應用程式」或「加到主畫面」。</li>
+          <li>按「安裝」，主畫面就會出現「下一站・台灣」。</li>
+        </ol>
+      </div>
+      <div class="app-steps" id="app-steps-desktop" hidden>
+        <p class="app-steps-title">電腦（Chrome、Edge）</p>
+        <ol>
+          <li>點網址列右側的「安裝」圖示（螢幕加向下箭頭）。</li>
+          <li>或打開瀏覽器選單，選「安裝下一站・台灣」。</li>
+        </ol>
+        <div class="app-qr">
+          <img src="icons/app-qr.png" alt="「下一站・台灣」網址的 QR Code" width="180" height="180">
+          <p>想裝在手機上？用手機相機掃描，打開後再「加入主畫面」。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="places.js"></script>
+  <script src="vendor/qrcode-generator-1.4.4.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

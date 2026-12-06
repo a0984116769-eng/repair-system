@@ -1,0 +1,106 @@
+{
+ "mode": "suggest",
+ "county": "花蓮縣",
+ "days": 2,
+ "budget": 2000,
+ "model": "gemini-3.5-flash-lite",
+ "areas": [
+  {
+   "area": "太魯閣",
+   "tagline": "峽谷與大理石岩壁",
+   "why": "測試用推薦說明。",
+   "best_season": "春秋兩季",
+   "highlights": [
+    "砂卡礑步道",
+    "燕子口"
+   ],
+   "outline": [
+    {
+     "day": 1,
+     "plan": "第一天行程"
+    },
+    {
+     "day": 2,
+     "plan": "第二天行程"
+    }
+   ]
+  },
+  {
+   "area": "七星潭・花蓮市區",
+   "tagline": "海景與夜市美食",
+   "why": "測試用推薦說明。",
+   "best_season": "春秋兩季",
+   "highlights": [
+    "七星潭",
+    "東大門夜市"
+   ],
+   "outline": [
+    {
+     "day": 1,
+     "plan": "第一天行程"
+    },
+    {
+     "day": 2,
+     "plan": "第二天行程"
+    }
+   ]
+  },
+  {
+   "area": "鯉魚潭",
+   "tagline": "湖光山色",
+   "why": "測試用推薦說明。",
+   "best_season": "春秋兩季",
+   "highlights": [
+    "鯉魚潭"
+   ],
+   "outline": [
+    {
+     "day": 1,
+     "plan": "第一天行程"
+    },
+    {
+     "day": 2,
+     "plan": "第二天行程"
+    }
+   ]
+  },
+  {
+   "area": "瑞穗・玉里",
+   "tagline": "溫泉與泛舟",
+   "why": "測試用推薦說明。",
+   "best_season": "春秋兩季",
+   "highlights": [
+    "秀姑巒溪泛舟"
+   ],
+   "outline": [
+    {
+     "day": 1,
+     "plan": "第一天行程"
+    },
+    {
+     "day": 2,
+     "plan": "第二天行程"
+    }
+   ]
+  },
+  {
+   "area": "石梯坪・豐濱",
+   "tagline": "海岸地形",
+   "why": "測試用推薦說明。",
+   "best_season": "春秋兩季",
+   "highlights": [
+    "石梯坪"
+   ],
+   "outline": [
+    {
+     "day": 1,
+     "plan": "第一天行程"
+    },
+    {
+     "day": 2,
+     "plan": "第二天行程"
+    }
+   ]
+  }
+ ]
+}
