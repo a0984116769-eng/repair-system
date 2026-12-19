@@ -166,4 +166,28 @@ ok(st === 200 && b.web_verified === false && log.tavily.length === 0, '沒有搜
   ok(waits[1] <= 60_000 && waits[1] > 50_000, '第一個模型忙碌時，第二個模型最多等 60 秒（' + Math.round(waits[1] / 1000) + ' 秒）');
 }
 
+// 伴手禮規則：至少 2 種類型、買處只寫一家、不寫名人推薦
+{
+  guide.souvenirs = [
+    { kind: '食品', name: '生八橋', name_local: '生八ッ橋', why: '肉桂香', where: '聖護院八橋總本店 或 本家西尾八橋', price: '', carry: '', tips: '' },
+    { kind: '食品', name: '核桃菓子', name_local: '복호두', why: '外皮鬆軟', where: 'Bok Hodu 各分店', price: '', carry: '', tips: '' },
+    { kind: '食品', name: '年糕', name_local: '모부당', why: '手工', where: '母父堂專賣店', price: '', carry: '', tips: '' },
+    { kind: '工藝品', name: '扇子', name_local: '京扇子', why: '傳統工藝', where: '專賣店', price: '', carry: '', tips: '' },
+    { kind: '工藝品', name: '彩色京飴', name_local: '京飴', why: '如寶石般的手工糖果', where: 'Crochet 京都本店', price: '', carry: '', tips: '' },
+    { kind: '文創', name: '茶香氛小物', name_local: 'お茶の香りの雑貨', why: '散發宇治茶香的生活雜貨', where: '祇園辻利 祇園本店', price: '', carry: '', tips: '' },
+  ];
+  await call(NEW);
+  const g = log.row.souvenirs;
+  ok(g[0].where === '聖護院八橋總本店', '伴手禮規則：「A 或 B」只保留第一家店（' + g[0].where + '）');
+  ok(g[1].where === '', '伴手禮規則：「各分店」算泛稱，清掉買處');
+  ok(g[2].where === '母父堂專賣店', '伴手禮規則：有店名的專賣店保留');
+  ok(g[3].where === '', '伴手禮規則：只寫「專賣店」算泛稱，清掉買處');
+  ok(g[4].kind === '食品', '伴手禮規則：被標成工藝品的手工糖果改回食品');
+  ok(g[5].kind === '文創' && g[3].kind === '工藝品', '伴手禮規則：真正的文創、工藝品維持原本類型');
+  ok(log.prompt.includes('至少要有 2 種不同的 kind') && log.prompt.includes('食品最多 3 樣'), '伴手禮規則：指示要求至少 2 種類型、食品最多 3 樣');
+  ok(log.prompt.includes('只寫一家') && log.prompt.includes('不要寫名人、藝人推薦'), '伴手禮規則：指示要求買處只寫一家、不寫名人推薦');
+  ok(log.prompt.includes('可以吃的東西') && log.prompt.includes('一律算食品'), '伴手禮規則：指示說明可以吃的東西一律算食品');
+  delete guide.souvenirs;
+}
+
 h.finish();
