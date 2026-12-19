@@ -184,9 +184,17 @@ ok(st === 200 && b.web_verified === false && log.tavily.length === 0, '沒有搜
   ok(g[3].where === '', '伴手禮規則：只寫「專賣店」算泛稱，清掉買處');
   ok(g[4].kind === '食品', '伴手禮規則：被標成工藝品的手工糖果改回食品');
   ok(g[5].kind === '文創' && g[3].kind === '工藝品', '伴手禮規則：真正的文創、工藝品維持原本類型');
-  ok(log.prompt.includes('至少要有 2 種不同的 kind') && log.prompt.includes('食品最多 3 樣'), '伴手禮規則：指示要求至少 2 種類型、食品最多 3 樣');
+  ok(log.prompt.includes('至少要有 2 種不同的 kind') && log.prompt.includes('食品不超過一半') && log.prompt.includes('6～10 樣'), '伴手禮規則：指示要求 6～10 樣、至少 2 種類型、食品不超過一半');
   ok(log.prompt.includes('只寫一家') && log.prompt.includes('不要寫名人、藝人推薦'), '伴手禮規則：指示要求買處只寫一家、不寫名人推薦');
   ok(log.prompt.includes('可以吃的東西') && log.prompt.includes('一律算食品'), '伴手禮規則：指示說明可以吃的東西一律算食品');
+  delete guide.souvenirs;
+}
+
+// 伴手禮最多 10 樣
+{
+  guide.souvenirs = Array.from({ length: 12 }, (_, i) => ({ kind: i % 2 ? '文創' : '食品', name: '伴手禮' + (i + 1), name_local: '', why: '', where: '範例店 ' + (i + 1), price: '', carry: '', tips: '' }));
+  await call(NEW);
+  ok(log.row.souvenirs.length === 10, '伴手禮最多保留 10 樣（AI 給 12 樣時取前 10 樣）');
   delete guide.souvenirs;
 }
 
