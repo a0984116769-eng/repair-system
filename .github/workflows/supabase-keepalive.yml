@@ -1,7 +1,7 @@
 # 自動喚醒 Supabase
 #
 # Supabase 免費方案的專案一段時間（約一週）沒有使用就會被暫停，
-# 「下一站」與報修登記的網頁就會讀不到資料。
+# 「下一站」的網頁就會讀不到資料。
 # 這個排程每 2 天自動讀一筆資料，並寫入一次「心跳」（見 國外旅遊攻略/supabase/keepalive.sql），讓專案保持活躍。
 # Supabase 判斷活躍看的是資料庫實際的查詢與寫入，只讀資料可能不夠（2026-12 曾收到「活動不足」的警告信）。
 #
@@ -80,7 +80,7 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           {
-            echo "Supabase 沒有正常回應，「下一站」與報修登記的網頁可能讀不到資料。"
+            echo "Supabase 沒有正常回應，「下一站」的網頁可能讀不到資料。"
             echo
             echo "- 執行紀錄：$RUN_URL"
             echo
