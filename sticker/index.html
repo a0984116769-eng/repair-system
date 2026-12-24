@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>貼紙字模查詢</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="貼紙字模">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151515);--ink:light-dark(#1a1a1a,#f2f1ef);--dim:light-dark(#666461,#a9a6a1);--mount:light-dark(#f6f6f5,#232322);--line:light-dark(#e2e2df,#3b3b39);--card:light-dark(#fff,#1e1e1d);--org:#d9560f;--red:light-dark(#c01616,#ff8d7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--card);padding:6px 16px;border-radius:99px;font-weight:500}
+button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--mount);padding:8px 12px;font-size:16px}
+:focus-visible{outline:3px solid #0a6cff;outline-offset:2px}
+[hidden]{display:none!important}h1,h2,h3,p{margin:0}img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{padding-block:18px 0}
+#tools{background:var(--bg);position:sticky;top:0;z-index:3;padding-block:12px 10px;border-bottom:1px solid var(--line)}
+.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+h1{font-size:clamp(26px,4vw,34px);font-weight:700;line-height:1.15;margin-right:auto}
+header button[aria-pressed=true],#tools button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#add{background:var(--org);color:#fff;border-color:var(--org)}
+#inst{order:8}#mode{order:9;width:44px;padding:0;display:grid;place-items:center}#mode svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.find{display:grid;grid-template-columns:1fr 130px;gap:8px}.find input,.find select{min-height:48px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:8px;padding:4px;scrollbar-width:none}
+.chips button{flex:none;padding-inline:14px}#tools button:disabled{opacity:.4;cursor:default}
+@media(max-width:560px){h1{flex-basis:calc(100% - 60px)}#mode{order:0}.top button{padding-inline:14px}#mode{padding:0}.find{grid-template-columns:1fr 108px}}
+</style>
+<header><div class="wrap">
+  <div class="top"><h1>貼紙字模查詢</h1><button id="mode" type="button"></button><button id="inst" type="button" hidden>安裝 APP</button>
+    <button id="tabC" aria-pressed="true">客戶貼紙</button><button id="tabO" aria-pressed="false">實固貼紙</button>
+    <button id="add" class="main" hidden>新增客戶</button></div>
+  </div></header>
+<div id="tools"><div class="wrap"><div class="find"><input id="q" type="search" placeholder="找客戶、貼紙名、編號、備註" aria-label="搜尋"><select id="sort" aria-label="排序"><option value="asc">舊到新</option><option value="desc">新到舊</option></select></div>
+  <div class="chips" id="chips"></div></div></div>
+
+<style>
+main{padding-block:18px 60px}
+#count{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;color:var(--dim);min-height:44px}
+#wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+@media(max-width:560px){#wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--card);border-radius:12px;min-height:64px;padding:10px;font-size:18px;font-weight:500;line-height:1.25;overflow-wrap:anywhere}.card:hover{border-color:var(--ink);background:var(--mount)}.card small{font-size:14px;font-weight:700;color:var(--dim)}.card:hover small{color:inherit}
+.mount{background:var(--mount);border-radius:8px;aspect-ratio:16/9;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;padding:10%;position:relative;color:var(--dim)}
+.ph{border:2px dashed var(--dim);border-radius:6px;width:100%;aspect-ratio:2.6;display:grid;place-content:center;text-align:center;line-height:1.3;color:var(--dim);font-size:14px;overflow:hidden}.ph strong{font-size:18px;color:var(--ink);overflow-wrap:anywhere}
+.mount img{max-height:100%;width:100%;height:100%;object-fit:contain}
+.warn{color:var(--red);font-weight:700;font-size:14px;display:block;line-height:1.4;overflow-wrap:anywhere}
+.own{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:34px}
+.own h2{font-size:26px;font-weight:700;margin-bottom:8px}
+.own div.r{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.own b{display:block;font-size:18px}.own .r .mount{width:100%;background:var(--mount);aspect-ratio:auto;height:112px;padding:8px;grid-template-rows:minmax(0,1fr)}
+</style>
+<main class="wrap"><div id="count"><span id="ct" role="status">載入中…</span><button id="csv" hidden>匯出 CSV</button></div><div id="wall"></div><div id="own" class="own" hidden></div></main>
+
+<style>
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(820px,100%);max-width:100%;max-height:94dvh;border-radius:14px;overflow:auto}
+dialog::backdrop{background:#000a}
+@media(max-width:600px){dialog{height:100dvh;max-height:none;border-radius:0;margin:0}}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;gap:8px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line)}
+.bar h2{font-size:24px;font-weight:700;line-height:1.15;margin-right:auto;overflow-wrap:anywhere}
+.body{padding:18px;display:grid;gap:26px}
+.stk{display:grid;gap:12px}.stk .pics{display:flex;flex-wrap:wrap;gap:12px;background:var(--mount);border-radius:10px;padding:18px;justify-content:center;color:var(--dim)}
+.stk .pics img{max-height:230px;max-width:min(100%,400px);object-fit:contain}
+.stk h3,.body h3{font-size:18px;font-weight:700}
+.pos{font-size:20px;font-weight:700;white-space:pre-line}
+
+.pw{overflow:hidden;margin-top:4px;cursor:zoom-in}#zd{overflow-x:auto;height:100%;display:flex;align-items:center}#zd .pw{flex:none;margin:auto;cursor:zoom-out;background:var(--bg);border-radius:8px}.pipe{position:relative;height:120px;width:1000px;overflow:hidden;transform-origin:0 0}
+.pipe i{position:absolute;left:60px;right:60px;top:28px;height:64px;background:linear-gradient(#85898b,#eef0f0 28%,#b9bdbf 62%,#6d7175)}
+.std i{left:104px;right:0;border-radius:0 4px 4px 0}
+.pipe svg{position:absolute;top:0;height:120px}.end.l{left:0}.end.r{right:0;transform:scaleX(-1)}
+.spig{position:absolute;left:0;width:108px;top:37px;height:46px;border-radius:7px 0 0 7px;border:1px solid #6b7073;background:radial-gradient(circle at 30px 50%,#33373a 6px,#0000 6.500px),linear-gradient(#777b7d,#e2e4e4 30%,#a4a8aa 62%,#5d6164)}
+.hole{position:absolute;right:12px;top:52px;width:14px;height:14px;border-radius:50%;background:#33373a}
+.band,.along{position:absolute;top:28px;height:64px;overflow:hidden;background:#d9d4ca;color:#333;display:grid;place-items:center;font-weight:700}
+.band{width:80px}.band.head{left:76px}.std .band.head{left:142px}.band.mid{left:calc(50% - 40px)}.band.mid.both{left:calc(50% - 112px)}
+.band img{position:absolute;left:50%;top:50%;height:80px;max-width:none;transform:translate(-50%,-50%) rotate(-90deg) translateX(23%)}
+.band.sq{width:130px}.band.sq.mid{left:calc(50% - 65px)}.band.sq.mid.both{left:calc(50% - 134px)}.band.sq img{width:130px;height:92px;transform:translate(-50%,-50%)}
+.band.tall img{width:80px;height:auto;transform:translate(-50%,-50%)}
+.band::after{content:"";position:absolute;inset:0;border-inline:1px solid #0006;background:linear-gradient(#0008,#fff5 26%,#0000 48%,#0009)}
+.along{top:40px;height:40px;width:104px}.along.head{left:83px}.along.mid{left:calc(50% - 52px)}.along img{position:absolute;left:50%;top:50%;width:40px;height:104px;max-width:none;transform:translate(-50%,-50%) rotate(-90deg)}
+.pipe em{position:absolute;top:28px;width:40px;height:64px;overflow:hidden;font-style:normal}.pipe em span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);font-weight:900;line-height:1;color:#25282a;white-space:nowrap}
+.pipe em.mid{left:calc(50% - 20px)}.pipe em.mid.both{left:calc(50% + 32px)}.pipe em.head{left:78px}.pipe em.head.both{left:186px}.std em.head{left:144px}.std em.head.both{left:246px}.std .along.head{left:143px}.band.head.far{left:auto;right:76px}.band.head.sec{left:160px}.stk5{transform:rotate(-90deg);font-size:14px}.band.head~em.mid{left:max(50% - 20px,166px)}
+/* 橫桿上的貼紙方向與主架相反（轉 180 度）；特殊貼法（直貼、方形、直式）不變 */
+.led .band:not(.sq):not(.tall) img{transform:translate(-50%,-50%) rotate(90deg) translateX(23%)}.led .stk5{transform:rotate(90deg)}
+/* 滾字一律與同一支桿件上的貼紙同方向 */
+.led em span{transform:translate(-50%,-50%) rotate(90deg)}
+.led.lt i,.led.lt .band,.led.lt em{top:32px;height:56px}.led.lt .end{height:106px;top:7px}.led.lt i{left:52px;right:52px}
+.std.hv i{left:0;right:104px;top:20px;height:80px;border-radius:4px 0 0 4px}
+/* 重型連接棒：方管，插銷孔打在對角（稜線）上，所以從稜角那面看 */
+.std.hv .spig{left:auto;right:0;width:106px;top:26px;height:68px;border-radius:0 3px 3px 0;background:radial-gradient(ellipse 8px 9px at 78px 50%,#26292b 0 82%,#5b6063 84% 100%,#0000 101%),linear-gradient(#8b8f92 0 3px,#e6e8e8 5px,#cdd0d2 32px,#fbfbfb 33px 35px,#9a9ea1 36px,#7b7f82 63px,#5d6164 66px)}
+.sl{position:absolute;left:0;width:100px;text-align:center;bottom:88px;line-height:1;white-space:nowrap;font-size:calc(13px/var(--k,1));color:var(--dim)}.hv .sl{left:auto;right:0;bottom:97px}.sm .sl{display:none}.sl{position:absolute;right:0;bottom:calc(100% - 30px);line-height:1;white-space:nowrap;font-size:calc(13px/var(--k,1));color:var(--dim)}
+.std.hv .band,.std.hv em{top:20px;height:80px}.std.hv .band.head{left:46px;width:84px}.std.hv .band.mid{width:82px}.std.hv .band img{height:84px}.std.hv em.head{left:46px}.std.hv em.head.both{left:154px}
+.cap{display:block;font-size:14px;color:var(--dim)}
+.rec{display:grid;gap:26px}.rec+.rec{border-top:1px solid var(--line);padding-top:22px}.rh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:-12px}.rh h3{font-size:22px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin:8px 0 0}dt{font-size:13px;color:var(--dim)}dd{margin:0;font-weight:700;font-size:18px;white-space:pre-line}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:8px}.shots figure{margin:0}.shots img{border-radius:8px;width:100%}figcaption{font-size:14px;color:var(--dim)}
+.tag{display:inline-block;background:var(--mount);border-radius:6px;padding:3px 10px;font-size:14px;font-weight:700;margin-right:6px}
+form .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+label{display:grid;gap:4px;font-size:14px;font-weight:500}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0;display:grid;gap:12px}legend{font-weight:700;padding-inline:6px}
+.th{display:flex;flex-wrap:wrap;gap:12px}.th div{width:130px;display:grid;gap:6px}.th img{height:74px;width:130px;object-fit:contain;background:var(--mount);border-radius:6px}.th button{min-height:44px;padding:2px 8px;font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+button.del{color:var(--red);border-color:var(--red)}
+#zoom{width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0;margin:0;background:#171513;padding:16px;cursor:zoom-out}#zoom>img{width:100%;height:100%;object-fit:contain}#zoom button{position:absolute;right:16px;top:16px;background:#fff;color:#171411;border-color:#171411}
+.pics .z{display:grid;place-items:center;flex:1 1 200px}
+.z{border:0;padding:0;background:none;cursor:zoom-in;border-radius:8px;display:block;max-width:100%}
+.nav{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 18px}.nav button{display:flex;gap:4px 10px;justify-content:center;flex-wrap:wrap;line-height:1.3;align-items:center}.nav span{font-weight:400;color:var(--dim);overflow-wrap:anywhere}
+#toast{position:fixed;inset:auto auto 22px 50%;margin:0;border:0;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 10px 8px 18px;border-radius:10px;font-weight:700;display:flex;gap:14px;align-items:center;max-width:92vw}#toast button{border-color:var(--bg)}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gc" x2="0" y2="1"><stop stop-color="#8d9193"/><stop offset=".28" stop-color="#d9dcdd"/><stop offset=".6" stop-color="#a9adaf"/><stop offset="1" stop-color="#6b6f72"/></linearGradient><linearGradient id="gt" x2="0" y2="1"><stop stop-color="#777b7e"/><stop offset=".3" stop-color="#f1f2f2"/><stop offset="1" stop-color="#5f6366"/></linearGradient><linearGradient id="gw"><stop stop-color="#9da1a3"/><stop offset=".45" stop-color="#e6e8e8"/><stop offset="1" stop-color="#7d8184"/></linearGradient></defs></svg>
+<link rel="stylesheet" href="pwa.css">
+<script src="pwa.js"></script>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<dialog id="zoom" aria-label="放大圖片"><button class="main">關閉</button><img id="zi" alt=""><div id="zd" hidden></div></dialog>
+<div id="toast" role="status" hidden popover="manual"></div>
+<datalist id="plist"><option>貼頭邊<option>貼中間<option>滾中間-貼頭邊<option>滾中間-貼中間<option>滾頭邊-貼頭邊<option>滾中間<option>未貼(純買貼紙)</datalist>
+
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const src=p=>String(p).startsWith('asset:')?'/_blob/'+encodeURIComponent(p.slice(6)):/^img\/\w+\.webp$/.test(p)?(window.IMG?.[p]||p):'';
+const copy=o=>JSON.parse(JSON.stringify(o));
+let order=[],base=[],own=[],edits={},db=null,assets=null,dl=null,ready=false,tab='C',f='all',open=null,draft=null,busy=0,failed=false;
+// 位置判讀：備註寫「改貼中間」時以備註為準
+const place=s=>{const p=s.pos||'',late=/改貼中間/.test(s.note||''),at=late?['mid']:[/貼頭邊/.test(p)&&'head',/貼中間/.test(p)&&'mid'].filter(Boolean);return{late,at,along:/類似|直貼/.test(p),roll:/滾字?頭邊/.test(p)?'head':/滾字?中間/.test(p)?'mid':''}};
+// 同名客戶合併成一組
+const groups=()=>{const m=new Map();for(const r of list().sort((a,b)=>(a.no??1e6)-(b.no??1e6))){const n=r.name.trim();m.has(n)?m.get(n).push(r):m.set(n,[r])}return m};
+const noStk=r=>r.stickers.every(s=>/^(X|無)$/.test(s.name)||/[×X]貼紙|^X$/.test(s.pos)||(!s.name&&!s.imgs.length&&/^滾/.test(s.pos)&&!/貼/.test(s.pos)));
+const list=()=>{const m=new Map(base.map(r=>[r.id,r]));for(const k in edits)m.set(k,{...edits[k],id:k});return[...m.values()].filter(r=>!r.deleted&&Array.isArray(r.stickers)&&r.stamp)};
+const F=[['all','全部',()=>1],['head','貼頭邊',r=>r.stickers.some(s=>place(s).at.includes('head'))],['mid','貼中間',r=>r.stickers.some(s=>place(s).at.includes('mid'))],['hv','重型',r=>r.stickers.some(s=>s.duty=='重型')],['roll','有滾字',r=>r.stickers.some(s=>place(s).roll)],['buy','純買貼紙',r=>r.stickers.some(s=>/純買|單獨買賣/.test(s.pos+s.note))],['photo','有貼法照片',r=>(r.photos||[]).length],['nopos','位置沒填',r=>r.stickers.some(s=>!s.pos.trim()&&!/^(X|無)$/.test(s.name))],['none','缺貼紙圖',r=>!noStk(r)&&r.stickers.some(s=>!s.imgs.length)]];
+const hay=r=>[r.no,r.name,r.stamp.text,r.stamp.big,...r.stickers.flatMap(s=>[s.name,s.pos,s.note,s.duty]),...(r.photos||[]).map(p=>p.cap)].join(' ').toLowerCase();
+function draw(){
+  const q=$('q').value.trim().toLowerCase(),G=groups(),ok=r=>q.split(/\s+/).every(w=>/^\d{1,3}$/.test(w)?String(r.no)===w||r.name.includes(w)||r.stickers.some(s=>s.name.includes(w)):hay(r).includes(w)),hit=[...G].filter(([,a])=>a.some(ok));
+  $('chips').innerHTML=F.map(([k,t,fn])=>`<button data-f="${k}" aria-pressed="${k==f}" ${k!=f&&!hit.some(([,a])=>a.some(fn))?'disabled':''}>${t} ${hit.filter(([,a])=>a.some(fn)).length}</button>`).join('');
+  const fn=F.find(x=>x[0]==f)[2],rows=hit.filter(([,a])=>a.some(fn));if($('sort').value=='desc')rows.sort((a,b)=>Math.max(...b[1].map(r=>r.no??0))-Math.max(...a[1].map(r=>r.no??0)));
+  order=rows.map(x=>x[0]);$('ct').textContent=failed?'資料載入失敗，請重新整理頁面。':rows.length?`${rows.length} 家`:'找不到符合的客戶，換個字或改選「全部」試試。';
+  $('wall').innerHTML=rows.map(([n])=>`<button class="card" data-id="${E(n)}">${E(n)}</button>`).join('');
+}
+const drawOwn=()=>$('own').innerHTML=own.map(g=>`<section><h2>${E(g.group)}</h2>${g.rows.map(r=>`<div class="r"><div><b>${E(r.part)}</b>${E(r.size)}</div>${r.img?`<button class="z mount"><img loading="lazy" src="${E(src(r.img))}" alt="${E(g.group+r.part+r.size)}貼紙，點一下放大"></button>`:'<div class="mount">缺貼紙圖</div>'}</div>`).join('')}</section>`).join('');
+// 實固圓盤系統構件：橫桿（鑄頭＋楔片）與主架（圓盤＋插管）
+const HEAD=c=>`<svg class="end ${c}" viewBox="0 0 66 120" aria-hidden="true"><path d="M12 5h17l-4 109h-9z" fill="url(#gw)" stroke="#54595c"/><path d="M66 25H52C42 25 38 30 31 31L9 36Q4 37 4 42V53H33V67H4V78Q4 83 9 84L31 89C38 90 42 95 52 95H66Z" fill="url(#gc)" stroke="#5b6063" stroke-width="1.2"/><path d="M12 39l19-5v6l-19 5z" fill="#fff" opacity=".45"/><rect x="58" y="24" width="8" height="72" rx="4" fill="url(#gt)" stroke="#6b7073"/></svg>`;
+const DISC=(x,hv)=>`<svg class="disc" style="left:${x}" viewBox="0 0 28 120" aria-hidden="true">${hv?'<path d="M2 20L10 13V107L2 100ZM26 20L18 13V107L26 100Z" fill="url(#gc)"/><rect x="8" y="1" width="12" height="118" rx="3" fill="url(#gc)" stroke="#54595c" stroke-width="1.2"/>':'<path d="M3 28L10 23V97L3 92ZM25 28L18 23V97L25 92Z" fill="url(#gc)"/><rect x="9" y="4" width="10" height="112" rx="3" fill="url(#gc)" stroke="#54595c" stroke-width="1.2"/>'}<path d="M9.500 8h9M9.500 15h9M9.500 105h9M9.500 112h9" stroke="#54595c" stroke-width="2"/></svg>`;
+const parts=(s,k)=>{const n=s.name||'',p=s.pos||'';if(/主架/.test(n))return[['std','主架']];if(/橫桿/.test(n))return[['led','橫桿']];if(s.duty=='重型'&&!/橫桿/.test(p))return[['std','主架']];
+  if(/主\D{0,2}\d張/.test(p)&&/橫\D{0,2}\d張/.test(p))return[['std','主架'],['led','橫桿']]; // 例：主1張、橫2張
+  if(/主架/.test(p)&&/橫桿/.test(p))return place(s).at.length>1?[k=='head'?['std','主架']:['led','橫桿']]:[['led','橫桿'],['std','主架']];
+  return/^主/.test(p)||/主架/.test(p)?[['std','主架']]:[['led',/橫桿/.test(p)?'橫桿':'以橫桿示意']]};
+// 重型：主架 Ø60.2、橫桿 Ø48.6；輕型：主架 Ø48.6、橫桿 Ø42.7（實固官網規格）。195mm 長貼紙是重型主架用
+function pipe(s,st){const p=place(s),raw=st.text&&!/^[×X]$/.test(st.text)?st.text:'滾字',len=[...raw].reduce((a,c)=>a+(c.charCodeAt()<256?.62:1),0),txt=`<span style="font-size:${Math.min(26,53/len).toFixed(1)}px">${E(raw)}</span>`; // 滾字和貼紙一樣繞著管子
+
+  const ps=s.pos||'',lr=/左實固/.test(ps),jobs=(p.at.length?p.at:lr?['head']:p.roll?['']:[]).flatMap(k=>parts(s,k).map(x=>[k,...x]));
+  if(/橫[^\n]*貼旁邊/.test(ps))jobs.push(['head','led','橫桿、斜桿']);
+  const mate=/實固/.test(ps)&&!/實固/.test(s.name)?['實固',`<img src="${src('img/k1.webp')}" alt="">`]:/STK500/.test(ps)?['STK500','<span class="stk5">STK500</span>']:null; // 並排貼的第二張
+  return jobs.map(([k,t,nm0])=>{const hv=s.duty=='重型',nm=nm0.replace(/主架|橫桿/,x=>(hv?'重型':'輕型')+x),hs=hv&&t=='std', pair=k=='head'&&mate,first=pair&&mate[0]=='實固',both=k&&k==p.roll,two=k=='head'&&t=='led'&&/橫\D{0,2}2張|貼頭邊\(2張\)/.test(ps),im=s.imgs[0]?`<img src="${E(src(s.imgs[0]))}" alt="">`:'<span>貼紙</span>',
+    cap=nm+'　'+([k&&(lr?'':/斜桿/.test(nm)?'貼旁邊：貼紙靠近管頭，':two?'貼頭邊：兩端各貼 1 張，靠近管頭，':k=='head'?(hs?'貼頭邊：貼在沒有連接棒那一端，':'貼頭邊：貼紙靠近管頭，'):'貼中間：貼紙在管子中間，')+(p.along?'順著管身直貼':'順著管邊繞著貼'),pair&&(first?'左邊實固、右邊'+(s.name.replace(/\(.*/,'')||'客戶')+'，兩張並排':'旁邊再並排 1 張 STK500 貼紙'),p.roll&&(p.roll=='head'?'滾頭邊：字滾在管頭附近，繞著管子滾':'滾中間：字滾在管子中間，繞著管子滾'),p.late&&'貼紙位置依備註「改貼中間」'].filter(Boolean).join('。'));
+    return `<div><div class="pw" role="button" tabindex="0" title="點圖放大"><div class="pipe ${t} ${hv?'hv':'lt'}" role="img" aria-label="${E(cap)}"><i></i>${k?`<div class="${p.along?'along':'band'} ${k}${both?' both':''}">${first?mate[1]:im}</div>`:''}${pair?`<div class="band head sec">${first?im:mate[1]}</div>`:''}${two?`<div class="band head far">${im}</div>`:''}${p.roll?`<em class="${p.roll}${both?' both':''}">${txt}</em>`:''}${t=='led'?HEAD('l')+HEAD('r'):hs?'<b class="spig"></b><small class="sl">連接棒</small>'+['12px','33%','64%'].map(x=>DISC(x,1)).join(''):'<b class="spig"></b><small class="sl">連接棒</small><b class="hole"></b>'+['112px','38%','66%','calc(100% - 62px)'].map(x=>DISC(x)).join('')}</div></div><small class="cap">${E(cap)}（點圖放大）</small></div>`}).join('')}
+const step=d=>order[(order.indexOf(open)+d+order.length)%order.length],nb=d=>`<span>${E(step(d))}</span>`;
+const sect=(r,many)=>{const st=r.stamp,sf=[['字模',st.text],['數量',st.qty],['廠商(大) 64.5×30mm',st.big],['年(中)',st.mid],['月(小) 35×30mm',st.small]].filter(x=>x[1]);
+  return `<div class="rec">${many?`<div class="rh"><h3>${r.no!=null?'編號 '+E(r.no):'未編號'}</h3>${db&&ready?`<button data-a="edit" data-r="${E(r.id)}">修改</button>`:''}</div>`:''}${r.slash?'<div><span class="tag">Excel 有劃斜線</span></div>':''}
+  ${r.stickers.map(s=>`<section class="stk">${s.name&&(s.name!=r.name||r.stickers.length>1)?`<h3>貼紙：${E(s.name)}</h3>`:''}<div class="pics">${s.imgs.map(i=>`<button class="z"><img src="${E(src(i))}" alt="${E(s.name||r.name)}貼紙，點一下放大"></button>`).join('')||`<div class="ph" style="max-width:260px"><strong>${E(s.name||r.name)}</strong>${noStk(r)?(r.stickers.every(s=>/滾/.test(s.pos))?'只滾字':'不貼貼紙'):'缺貼紙圖'}</div>`}</div>${s.pos?`<p class="pos">${s.duty?`<span class="tag">${E(s.duty)}</span>`:''}${E(s.pos)}</p>`:`<p style="color:var(--dim)">${s.duty?`<span class="tag">${E(s.duty)}</span>`:''}位置還沒填</p>`}${s.note?`<p class="warn" style="font-size:17px">${E(s.note)}</p>`:''}${pipe(s,st)}</section>`).join('')}
+  ${sf.length?`<section><h3>字模</h3><dl>${sf.map(([a,b])=>`<div><dt>${a}</dt><dd>${E(b)}</dd></div>`).join('')}</dl></section>`:''}
+  ${(r.photos||[]).length?`<section><h3>貼法照片</h3><div class="shots">${r.photos.map(p=>`<figure><button class="z"><img src="${E(src(p.src))}" alt="${E(p.cap||'貼法照片')}，點一下放大"></button><figcaption>${E(p.cap)}</figcaption></figure>`).join('')}</div></section>`:''}</div>`};
+const shrink=()=>$('dlg').querySelectorAll('.pw').forEach(w=>{const k=w.clientWidth/1000;w.firstChild.style.transform=`scale(${k})`;w.style.setProperty('--k',k);w.classList.toggle('sm',k<.55);w.style.height=120*k+'px'});
+addEventListener('resize',shrink);
+function view(id){const a=groups().get(id);if(!a){$('dlg').close();return}const keep=open==id&&!draft?$('dlg').scrollTop:0;open=id;draft=null;const one=a.length==1;
+  $('dlg').innerHTML=`<div class="bar"><h2 id="dt">${E(one&&a[0].no!=null?a[0].no+' '+id:id)}${one?'':` <small style="font-size:16px;color:var(--dim)">共 ${a.length} 筆</small>`}</h2>${one&&db&&ready?`<button data-a="edit" data-r="${E(a[0].id)}">修改</button>`:''}<button data-a="close" class="main">關閉</button></div><div class="body">${a.map(r=>sect(r,!one)).join('')}</div>${order.length>1&&order.includes(id)?`<nav class="nav"><button data-a="go" data-d="-1">上一家${nb(-1)}</button><button data-a="go" data-d="1">下一家${nb(1)}</button></nav>`:''}`;$('dlg').scrollTop=keep;
+  shrink();
+  // 方形、直式貼紙不轉向；橫式長條貼紙才轉 90 度繞著貼
+  $('dlg').querySelectorAll('.band img').forEach(i=>{const fit=()=>{const a=i.naturalWidth/i.naturalHeight;if(a)i.parentNode.classList.toggle(a<.67?'tall':'sq',a<1.5)};i.complete?fit():i.onload=fit});
+  if(!$('dlg').open)$('dlg').showModal();shrink()}
+const inp=(k,l,v,x='')=>`<label>${l}<input data-k="${k}" id="f-${k.replace(/\./g,'-')}" value="${E(v)}" ${x}></label>`;
+const thumbs=(a,k,cap)=>`<div class="th">${a.map((p,i)=>`<div><img src="${E(src(cap?p.src:p))}" alt="">${cap?`<input data-k="${k}.${i}.cap" id="f-${k}-${i}" value="${E(p.cap)}" aria-label="照片說明" placeholder="說明">`:''}<button type="button" data-a="rmimg" data-l="${k}" data-i="${i}">移除</button></div>`).join('')}</div>${assets?`<label>${cap?'上傳貼法照片':'上傳貼紙圖'}<input type="file" accept="image/*" data-up="${k}" ${busy?'disabled':''}></label>`:''}`;
+function form(msg=''){const d=draft,st=d.stamp;
+  $('dlg').innerHTML=`<form id="fm"><div class="bar"><h2 id="dt">${d.isNew?'新增客戶':'修改 '+E(d.name)}</h2><button type="button" data-a="cancel">取消</button><button class="main" ${busy?'disabled':''}>${busy?'處理中…':'儲存'}</button></div><div class="body"><p class="warn" role="alert" ${msg?'':'hidden'}>${E(msg)}</p>
+  <div class="g">${inp('no','編號',d.no??'','inputmode="numeric"')}${inp('name','客戶名稱',d.name)}</div>
+  ${d.stickers.map((s,i)=>`<fieldset><legend>貼紙 ${i+1}</legend><div class="g">${inp(`stickers.${i}.name`,'貼紙公司名',s.name)}${inp(`stickers.${i}.pos`,'位置',s.pos,'list="plist"')}${inp(`stickers.${i}.note`,'備註',s.note)}<label>型式<select data-k="stickers.${i}.duty" id="f-stickers-${i}-duty">${['','重型','輕型'].map(v=>`<option value="${v}" ${v==(s.duty||'')?'selected':''}>${v||'未指定（以輕型示意）'}</option>`).join('')}</select></label></div>${thumbs(s.imgs,`stickers.${i}.imgs`)}${d.stickers.length>1?`<div><button type="button" class="del" data-a="rmstk" data-i="${i}">刪除這款貼紙</button></div>`:''}</fieldset>`).join('')}
+  <div><button type="button" data-a="addstk">再加一款貼紙</button></div>
+  <fieldset><legend>字模</legend><div class="g">${inp('stamp.text','字模',st.text)}${inp('stamp.qty','數量',st.qty)}${inp('stamp.big','廠商(大)',st.big)}${inp('stamp.mid','年(中)',st.mid)}${inp('stamp.small','月(小)',st.small)}</div></fieldset>
+  <fieldset><legend>貼法照片</legend>${thumbs(d.photos,'photos',1)}</fieldset>
+  ${d.isNew?'':'<div class="acts"><button type="button" class="del" data-a="del">刪除這筆</button></div>'}</div></form>`;
+  if(!$('dlg').open)$('dlg').showModal()}
+const at=(o,k)=>k.split('.').reduce((a,b)=>a[b],o);
+const setK=(o,k,v)=>{const p=k.split('.'),l=p.pop();(p.length?at(o,p.join('.')):o)[l]=v};
+let tt;function toast(t,undo){const e=$('toast');e.hidden=false;e.textContent=t;if(undo){const b=document.createElement('button');b.textContent='復原';b.onclick=()=>{undo();hide()};e.append(b)}
+  const hide=()=>{try{e.hidePopover()}catch{}e.hidden=true};try{e.hidePopover()}catch{}try{e.showPopover()}catch{}clearTimeout(tt);tt=setTimeout(hide,undo?8000:3000)}
+const clean=d=>{const o=copy(d);delete o.isNew;delete o.id;return o};
+async function save(id,o){await db.doc('edits/'+id).set(o);edits[id]=o;draw()}
+$('dlg').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a=='close')$('dlg').close();
+  if(a=='go')view(step(+b.dataset.d));
+  if(a=='edit'){draft=copy(list().find(r=>r.id==b.dataset.r));draft.photos??=[];form()}
+  if(a=='cancel'){if(draft.isNew){draft=null;$('dlg').close()}else view(open)}
+  if(a=='addstk'){draft.stickers.push({name:'',pos:'',note:'',imgs:[]});form()}
+  if(a=='rmstk'){draft.stickers.splice(+b.dataset.i,1);form()}
+  if(a=='rmimg'){at(draft,b.dataset.l).splice(+b.dataset.i,1);form()}
+  if(a=='del'){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='再按一次確定刪除';return}
+    const id=draft.id;b.disabled=true;try{const prev=clean(list().find(r=>r.id==id));await save(id,{...prev,deleted:true});draft=null;view(open);toast('已刪除 '+prev.name,()=>save(id,prev).catch(()=>toast('復原失敗，請再試一次')))}catch(x){form('刪除失敗，你可能沒有編輯權限，或網路中斷。')}}
+});
+$('dlg').addEventListener('input',e=>{const k=e.target.dataset.k;if(k&&draft)setK(draft,k,e.target.value)});
+$('dlg').addEventListener('change',async e=>{const k=e.target.dataset.up,file=e.target.files?.[0];if(!k||!file)return;const d=draft,arr=at(d,k);busy=1;form();let msg='';
+  try{const im=await createImageBitmap(file),z=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*z;c.height=im.height*z;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    const blob=await new Promise(r=>c.toBlob(r,file.type=='image/png'?'image/png':'image/jpeg',.88)),r=await assets.upload(blob);arr.push(k=='photos'?{src:'asset:'+r.id,cap:''}:'asset:'+r.id)}catch(x){msg='圖片上傳失敗，請改用 JPG 或 PNG 再試一次。'}
+  busy=0;if(draft==d)form(msg)});
+$('dlg').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const d=draft;if(!d.name.trim())return form('請填客戶名稱。');const n=String(d.no??'').trim();if(n&&!/^\d+$/.test(n))return form('編號請填數字。');d.no=n?+n:null;const id=d.id;busy=1;form();
+  try{await save(id,clean(d));busy=0;view(d.name.trim());toast('已儲存')}catch(x){busy=0;form('儲存失敗，你可能沒有編輯權限，或網路中斷。內容還在，可以再按一次儲存。')}});
+$('dlg').addEventListener('cancel',e=>{if(draft){e.preventDefault();toast('還沒儲存，要放棄請按「取消」')}});
+$('dlg').addEventListener('keydown',e=>{if(draft||!open||$('zoom').open||!order.includes(open))return;const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();view(step(d))}});
+$('dlg').addEventListener('close',()=>{open=null});
+const zoom=i=>{$('zi').src=i.currentSrc||i.src;$('zi').alt=i.alt;$('zi').hidden=false;$('zd').hidden=true;$('zoom').showModal()};
+// 示意圖放大：寬螢幕撐滿，手機以原尺寸顯示、可左右滑
+const zoomPipe=w=>{const c=w.cloneNode(true),k=Math.max(1,Math.min(1.8,(innerWidth-32)/1000));c.style.cssText=`width:${1000*k}px;height:${120*k}px;--k:${k}`;c.firstChild.style.transform=`scale(${k})`;c.classList.remove('sm');$('zd').replaceChildren(c);$('zi').hidden=true;$('zd').hidden=false;$('zoom').showModal();$('zd').scrollLeft=0};
+$('dlg').addEventListener('keydown',e=>{const w=e.target.closest?.('.pw');if(w&&(e.key=='Enter'||e.key==' ')){e.preventDefault();zoomPipe(w)}});
+$('dlg').addEventListener('click',e=>{const b=e.target.closest('.z'),w=e.target.closest('.pw');if(w)zoomPipe(w);else if(b)zoom(b.querySelector('img'));else if(e.target==$('dlg')&&!draft)$('dlg').close()});
+$('own').onclick=e=>{const b=e.target.closest('.z');if(b)zoom(b.querySelector('img'))};
+$('zoom').onclick=()=>$('zoom').close();
+$('wall').onclick=e=>{const b=e.target.closest('[data-id]');if(b)view(b.dataset.id)};
+$('chips').onclick=e=>{const b=e.target.closest('[data-f]');if(b){f=b.dataset.f;draw();$('chips').querySelector(`[data-f=${f}]`).focus()}};
+$('q').oninput=$('sort').onchange=draw;
+function go(t){tab=t;$('tabC').ariaPressed=t=='C';$('tabO').ariaPressed=t=='O';scrollTo(0,0);$('tools').hidden=$('count').hidden=$('wall').hidden=t!='C';$('own').hidden=t!='O'}
+// 亮色／暗色切換：記住這台裝置的選擇，沒選過就跟著系統
+const root=document.documentElement,sys=matchMedia('(prefers-color-scheme:dark)'),isDark=()=>root.dataset.mode?root.dataset.mode=='dark':root.dataset.theme?root.dataset.theme=='dark':sys.matches;
+const paint=()=>{const d=isDark(),b=$('mode');b.innerHTML=d?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>';b.title=b.ariaLabel=d?'切換成亮色模式':'切換成暗色模式'};
+try{const m=localStorage.getItem('mode');if(m=='dark'||m=='light')root.dataset.mode=m}catch{}
+$('mode').onclick=()=>{root.dataset.mode=isDark()?'light':'dark';try{localStorage.setItem('mode',root.dataset.mode)}catch{}paint()};
+sys.addEventListener('change',paint);const modeWatch=new MutationObserver(paint);modeWatch.observe(root,{attributes:true,attributeFilter:['data-theme']});paint();
+$('tabC').onclick=()=>go('C');$('tabO').onclick=()=>go('O');
+$('add').onclick=()=>{const m=Math.max(0,...list().map(r=>r.no||0));open=null;draft={isNew:1,id:'n'+Date.now().toString(36),no:m+1,name:'',stickers:[{name:'',pos:'',note:'',imgs:[]}],stamp:{text:'',qty:'',big:'',mid:'',small:''},slash:false,photos:[]};form()};
+$('csv').onclick=async()=>{const c=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},rows=[['編號','客戶名稱','貼紙公司名','型式','位置','字模','數量','廠商(大)','年(中)','月(小)','備註','貼紙圖張數']];
+  for(const r of list().sort((a,b)=>(a.no??1e6)-(b.no??1e6)))for(const s of r.stickers)rows.push([r.no,r.name,s.name,s.duty,s.pos,r.stamp.text,r.stamp.qty,r.stamp.big,r.stamp.mid,r.stamp.small,s.note,s.imgs.length]);
+  try{await dl.save({filename:'貼紙字模.csv',data:'\ufeff'+rows.map(r=>r.map(c).join(',')).join('\r\n')})}catch{}};
+const boot=async s=>{
+  if(s?.q)$('q').value=s.q;if(s?.f)f=s.f;if(s?.sort)$('sort').value=s.sort;if(s?.tab)go(s.tab);
+  try{const j=window.loadData?await window.loadData():await(await fetch('data.json')).json();base=j.customers;own=j.own}catch{failed=true}
+  draw();drawOwn();if(s?.draft){draft=s.draft;open=s.open;form()}
+  const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+  use('downloads').then(x=>{dl=x;$('csv').hidden=!x});
+  use('assets').then(x=>{assets=x;if(draft&&!busy)form()});
+  db=await use('db');if(!db)return;
+  db.collection('edits').onSnapshot(n=>{const m={};n.docs.forEach(d=>m[d.id]=copy(d.data()));edits=m;if(!n.metadata?.fromCache){ready=true;$('add').hidden=false}draw();if(open&&!draft&&$('dlg').open)view(open)},()=>toast('目前讀不到最新修改，先顯示 Excel 原始資料'));
+};
+// 電腦版 APP：圖示、視窗大小與安裝按鈕
+const drawIcon=()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),g=(a,b,st)=>{const l=x.createLinearGradient(0,a,0,b);st.forEach(([o,k])=>l.addColorStop(o,k));return l};
+  x.fillStyle='#1a1a1a';x.beginPath();x.roundRect(8,8,240,240,54);x.fill();x.save();x.clip();
+  x.fillStyle=g(76,180,[[0,'#8b8f92'],[.3,'#f2f3f3'],[.65,'#b9bdbf'],[1,'#6b7073']]);x.fillRect(8,76,240,104);
+  x.fillStyle='#8f9497';x.fillRect(36,54,16,148);x.fillRect(204,54,16,148);
+  x.fillStyle='#e8641b';x.fillRect(74,76,108,104);x.fillStyle='#fff';x.font='900 84px "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('貼',128,132);
+  x.fillStyle=g(76,180,[[0,'#0006'],[.28,'#fff3'],[.5,'#0000'],[1,'#0006']]);x.fillRect(74,76,108,104);x.restore();return c.toDataURL('image/png')};
+const setupApp=async()=>{const d=await window.claude?.use?.('desktop').catch(()=>null);if(!d)return;
+  if(d.fs){d.app.dock.setIcon(drawIcon()).catch(()=>{});d.window.setOptions({width:1100,height:820,minWidth:380,minHeight:520}).catch(()=>{});return}
+  const b=$('inst'),show=st=>{if(st=='opened'||st=='cancelled')return;const op=st=='installed'&&d.install.open;b.hidden=!(op||st=='available');b.textContent=op?'開啟 APP':'安裝 APP';b.onclick=()=>d.install[op?'open':'request']().then(x=>{if(x=='failed')toast(op?'開啟失敗，請從電腦的應用程式清單開啟':'安裝失敗，請再試一次');else show(x)}).catch(()=>toast('目前無法安裝，請用 Claude 電腦版開啟此頁'))};
+  try{show(await d.install.state())}catch{}};
+setupApp();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({q:$('q').value,f,tab,sort:$('sort').value,draft,open}));
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}
+</script></body></html>
