@@ -1,0 +1,13 @@
+/* 密碼鎖、安裝說明、頁尾 */
+.lock { position: fixed; inset: 0; z-index: 20; background: var(--bg); display: grid; place-items: center; padding: 24px; overflow: auto; }
+.lock form { width: min(360px, 100%); display: grid; gap: 14px; text-align: center; }
+.lock img { width: 96px; height: 96px; margin: auto; border-radius: 22px; }
+.lock h2 { margin: 0; font-size: 24px; font-weight: 700; }
+.lock input { text-align: center; font-size: 20px; min-height: 54px; }
+.lock button { min-height: 50px; }
+.lock p { margin: 0; color: var(--dim); font-size: 15px; }
+.lock p.err { color: var(--red); min-height: 1.5em; }
+.pwa-foot { text-align: center; color: var(--dim); font-size: 14px; padding: 0 16px 40px; display: grid; gap: 10px; justify-items: center; }
+#howto { width: min(420px, calc(100% - 32px)); height: fit-content; margin: auto; border-radius: 14px; padding: 22px; }
+#howto h2 { font-size: 22px; margin-bottom: 10px; }
+#howto ol { margin: 0 0 18px; padding-left: 1.4em; line-height: 1.9; }
